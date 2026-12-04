@@ -3,6 +3,16 @@ const fs = require("fs");
 
 const data = JSON.parse(fs.readFileSync("stats.json", "utf8"));
 
+function escapeXml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&apos;"
+  }[ch]));
+}
+
 const WIDTH = 1600;
 const HEIGHT = 800;
 
